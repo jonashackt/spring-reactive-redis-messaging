@@ -1,13 +1,13 @@
 package de.jonashackt.springredis.controller;
 
 import de.jonashackt.springredis.CoffeeApplication;
-import org.apache.http.HttpStatus;
 import org.junit.ClassRule;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.http.HttpStatus;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.testcontainers.containers.ComposeContainer;
@@ -41,7 +41,7 @@ public class CoffeeControllerTest {
         when()
             .get("http://localhost:" + port + "/coffees")
         .then()
-            .statusCode(HttpStatus.SC_OK)
+            .statusCode(HttpStatus.OK.value())
             .assertThat()
                 .body(containsString("Black Alert Redis"))
                 .body(containsString("Darth Redis"))
