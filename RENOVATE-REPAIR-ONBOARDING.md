@@ -28,14 +28,16 @@ Reference: https://github.com/jonashackt/renovate-repair (README + docs/onboardi
 
 ## Owner decisions (2026-12-23, onboarding doc step 2, new in commit e2d81847)
 
-1. **Majors automerge: NO.** `renovate.json` keeps `"major": { "automerge": false }`
-   — majors are reviewed and merged by a human. The repo's tests are thin (one
-   Docker-based integration test, one ignored test), so a green build is not a
-   trustworthy gate for a major.
-2. **Migrations: NO (`never`).** Written explicitly into the thin workflow's
-   `with:` block (required by the new doc). Spring Boot 4 majors escalate.
-   Can be switched to `majors` later, only together with decision 1 answered
-   deliberately (a migration written by the agent would then merge unreviewed).
+1. **Majors automerge: YES** (decided by the owner after the initial "no"). The
+   `"major": { "automerge": false }` rule is removed from `renovate.json`: a major
+   merges on a green build. Consequence: a PR that the agent repairs (e.g. #18,
+   Spring Boot 4) merges once its build is green, without a human reading it.
+2. **Migrations: NO (`never`), unchanged.** Written explicitly into the thin
+   workflow's `with:` block (required by the new doc). Spring Boot 4 majors
+   escalate instead of being migrated. Note the link: if `migrations` is switched
+   to `majors` later, a migration written by the agent would merge on a green
+   build without a human reading it — then decisions 1 and 2 must be re-examined
+   together.
 
 ## Done on this branch
 
@@ -43,8 +45,9 @@ Reference: https://github.com/jonashackt/renovate-repair (README + docs/onboardi
 - `build.yml`: `setup-java@v2` -> `@v6`, `adopt` -> `temurin`,
   `java-version` -> `java-version-file: .java-version`.
 - `renovate.json`: `config:recommended`, `automergeType: "pr"`,
-  `rebaseWhen: "conflicted"`, `gitIgnoredAuthors` for the bot, `major.automerge:
-  false`, packageRule disabling `.github/workflows/*.lock.yml`.
+  `rebaseWhen: "conflicted"`, `gitIgnoredAuthors` for the bot, majors automerge
+  (no `major` rule, owner decision), packageRule disabling
+  `.github/workflows/*.lock.yml`.
 - `.github/workflows/renovate-repair.md` (thin workflow) + compiled
   `renovate-repair.lock.yml`, `.gitattributes`, `.github/aw/actions-lock.json`,
   `.github/aw/imports/jonashackt/renovate-repair/5410d2e.../` (commit
@@ -64,8 +67,9 @@ Reference: https://github.com/jonashackt/renovate-repair (README + docs/onboardi
       agent or a human. JDK patch bumps (former PRs #30/#31) stop.
 - [ ] If a later step in CI installs a tool, mirror it in `pre-agent-steps:` of the
       thin workflow (nothing checks this).
-- [ ] Consider `migrations: majors` later if Spring Boot major migrations should be
-      attempted by the agent.
+- [ ] Consider `migrations: majors` later, only together with re-examining the
+      majors-automerge decision (a migration written by the agent would then
+      merge on a green build without a human reading it).
 
 ## Re-check commands
 
