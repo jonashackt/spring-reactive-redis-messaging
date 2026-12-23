@@ -26,6 +26,17 @@ Reference: https://github.com/jonashackt/renovate-repair (README + docs/onboardi
   being migrated. Can be switched to `majors` later (pilot repo
   `microservice-api-spring-boot` runs `migrations: majors`).
 
+## Owner decisions (2026-12-23, onboarding doc step 2, new in commit e2d81847)
+
+1. **Majors automerge: NO.** `renovate.json` keeps `"major": { "automerge": false }`
+   — majors are reviewed and merged by a human. The repo's tests are thin (one
+   Docker-based integration test, one ignored test), so a green build is not a
+   trustworthy gate for a major.
+2. **Migrations: NO (`never`).** Written explicitly into the thin workflow's
+   `with:` block (required by the new doc). Spring Boot 4 majors escalate.
+   Can be switched to `majors` later, only together with decision 1 answered
+   deliberately (a migration written by the agent would then merge unreviewed).
+
 ## Done on this branch
 
 - `.java-version` created with `11` (major of the pinned `11.0.33+100000001`).
