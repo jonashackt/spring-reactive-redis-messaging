@@ -10,7 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.reactive.function.client.WebClient;
-import org.testcontainers.containers.DockerComposeContainer;
+import org.testcontainers.containers.ComposeContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import reactor.core.publisher.Mono;
 
@@ -30,8 +30,8 @@ public class CoffeeControllerTest {
     private int port;
 
     @ClassRule
-    public static DockerComposeContainer services =
-            new DockerComposeContainer(new File("docker-compose.yml"))
+    public static ComposeContainer services =
+            new ComposeContainer(new File("docker-compose.yml"))
                     .withExposedService("redis", 6379, Wait.forListeningPort());
 
 
