@@ -35,6 +35,7 @@ imports:
   - uses: jonashackt/renovate-repair/shared/renovate-repair.md@v1
     with:
       stack: maven
+      migrations: never
       build_cmd: mvn package --batch-mode --no-transfer-progress
       app_description: an example Spring Boot Maven application showing how to interact with Redis
       protected_excludes: ["/pom.xml"]
